@@ -1,5 +1,7 @@
 # Pi Exchange — учебный проект
 
+Лабораторная № 5 (вариант 1Б): [CR-1 и анализ](docs/02-validation.md), [архитектура](docs/03-architecture.md), [протокол FR-1–FR-8](docs/04-testing.md). Комментарий к переводу предложен для следующей версии, не реализован. Воспроизводимый API-прогон: `python scripts/check-release.py` после запуска отдельного стенда по протоколу.
+
 Однократная копия [Novčić Exchange](https://github.com/novcic/novcic-exchange) на основе коммита `c29c46ab33c303b4c31a6bc0e22dfb5221274d63`. История сохранена в `master`; основная ветка этой копии — `main`. Лабораторная № 2 слита через [PR #1](https://github.com/pi-exchange/exchange/pull/1) и отмечена тегом `lab-2`; лабораторная № 3 готовится в `lab-3`.
 
 Документ версии 1.0: [описание проекта и требования](docs/01-requirements.md). Модели: [исходники PlantUML и PNG](docs/diagrams/README.md). История документа: [CHANGELOG](CHANGELOG.md). Проверка: `python scripts/check-lab2.py`.

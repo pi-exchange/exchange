@@ -2,6 +2,8 @@
 
 ## Educational copy: pi-exchange
 
+Labs 5/6: work only in this educational repository. Lab 5 is variant 1B, CR-1 (future transfer comment), with actual current-version validation. Preserve the seven lab-2 diagram pairs; new architecture diagrams belong in docs/architecture. Lab 6 uses an isolated pi-exchange Compose project and test database; never reuse upstream volumes or run its setup/reset scripts. Obtain real teammate reviews before merge. Lab 6 may be prepared on lab-5 while awaiting reviews, but must be rebased/integrated onto merged main before release. Tag lab-6 only after tests and all mandatory scenarios pass in a clean checkout of the final merge SHA. Keep LAB5-HANDOFF.md and LAB6-HANDOFF.md locally excluded.
+
 For laboratory work, use the corresponding `lab-N` branch with PRs into `main`; retain mirrored `master` as the source baseline. All lab changes and GitHub operations belong exclusively to `pi-exchange/exchange`. Do not modify, synchronize, deploy, or push to the original Novcic repositories. The historical instructions below describe the upstream layout and do not authorize changes outside this copy. In particular, do not run the inherited setup/reset or sibling-doc synchronization commands against the original environment.
 
 Lab 2 is a documentation change: keep runtime code and the API contract intact. Validate with `python scripts/check-lab2.py` and `python scripts/check-contract.py`; regenerate and visually inspect PNGs after diagram edits. Keep `LAB2-HANDOFF.md` untracked via the local Git exclude file. Actual teammate reviews/approvals must come from their own accounts; merge and tag `lab-2` only after both reviews are complete.

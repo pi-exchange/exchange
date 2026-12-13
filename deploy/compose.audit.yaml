@@ -1,0 +1,44 @@
+name: pi-exchange-audit
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: pi_exchange
+      POSTGRES_USER: pi_exchange
+      POSTGRES_PASSWORD: pi-exchange-local-only
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U pi_exchange -d pi_exchange"]
+      interval: 2s
+      timeout: 3s
+      retries: 40
+  matching:
+    build: {context: .., dockerfile: src/Novcic.Matching/Dockerfile}
+    environment:
+      ConnectionStrings__Exchange: Host=db;Database=pi_exchange;Username=pi_exchange;Password=pi-exchange-local-only
+      InternalKey: pi-exchange-local-internal-key
+      FaucetEnabled: "true"
+    depends_on: {db: {condition: service_healthy}}
+    healthcheck:
+      test: [CMD, dotnet, Novcic.Matching.dll, --healthcheck]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+  api:
+    build: {context: .., dockerfile: src/Novcic.Api/Dockerfile}
+    environment:
+      ConnectionStrings__Exchange: Host=db;Database=pi_exchange;Username=pi_exchange;Password=pi-exchange-local-only
+      InternalKey: pi-exchange-local-internal-key
+      JwtKey: pi-exchange-local-jwt-key-for-university-only-123456
+      CookieSecure: "false"
+      MatchingUrl: http://matching:8080
+      CustodyUrl: http://127.0.0.1:1
+    depends_on: {matching: {condition: service_healthy}}
+    healthcheck:
+      test: [CMD, dotnet, Novcic.Api.dll, --healthcheck]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+  app:
+    build: ../web
+    ports: ["127.0.0.1:18085:80"]
+    depends_on: {api: {condition: service_healthy}}
