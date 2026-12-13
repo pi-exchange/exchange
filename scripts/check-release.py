@@ -71,6 +71,18 @@ def main():
     call('orders/' + order['id'] + '/cancel', {}, token)
     assert balances(token) == after
     passed('FR-6 / US-6', 'cancel releases full reserve')
+    maker = call('auth/register', {'email': 'maker-' + uuid.uuid4().hex + '@example.com', 'password': password, 'country': 'RS'})['accessToken']
+    call('faucet', {}, maker)
+    call('transfer', {'asset': 'BTC', 'from': 'Funding', 'to': 'Unified Trading', 'amount': '.001'}, maker)
+    call('transfer', {**request, 'amount': '75'}, token)
+    sell = call('orders', {'side': 'Sell', 'type': 'Limit', 'quantity': '.001', 'price': '50000', 'instrument': 'BTCUSDT'}, maker)
+    assert sell['status'] == 'Open'
+    bought = call('orders', {'side': 'Buy', 'type': 'Market', 'quantity': '.001', 'instrument': 'BTCUSDT'}, token)
+    assert bought['status'] == 'Filled' and D(bought['remaining']) == 0
+    assert call('market?instrument=BTCUSDT')['trades'], 'real match must appear in public trades'
+    error = call('orders', {'side': 'Buy', 'type': 'Market', 'quantity': '.001', 'instrument': 'BTCUSDT'}, token, expected=400)
+    assert error['error'] == 'No liquidity is available for this market order.'
+    print('FR-5 additional: real counterparty market fill and empty-book rejection passed', flush=True)
     ledger = call('ledger', token=token)
     assert len(ledger) <= 100
     assert [int(x['id']) for x in ledger] == sorted([int(x['id']) for x in ledger], reverse=True)

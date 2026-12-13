@@ -1,5 +1,11 @@
 # Expanded platform implementation
 
+## Laboratory 6 candidate — 2026-12-13
+
+Added an isolated pi-exchange root Compose stack with app, api, matching, persistent app database, disposable test-db, tests, API acceptance and demo preparation containers. Archived upstream Compose files to avoid default-file precedence accidentally launching Novcic. CI uses the required `docker compose run --build --rm -T tests`, builds the application as an additional check, runs the eight mandatory API groups (including real market fill and empty-book rejection), and prepares demo accounts twice. Runtime and machine-readable API remain unchanged.
+
+Local checks: Compose config and startup passed; transfer tests 3/3; deliberately changed expectations in a disposable container produced exit 1, then unchanged-image tests passed 3/3 again; API acceptance passed eight groups plus market cases; demo setup and repeat passed. Documentation/source-contract checks passed. This is a release candidate: lab 5 review/merge, lab 6 review/merge and clean-checkout verification of the final SHA precede publication of lab-6.
+
 ## Laboratory 5 — 2026-12-13
 
 Validated FR-1–FR-8 against the unchanged lab-4 runtime (4d7f8b6) on an isolated Compose stack using the public HTTP API; all eight groups passed. Edge 159.0.4402.55 additionally exercised registration, account views, transfer, limit order/cancel and Funding liquidity deposit/cancel. Added repeatable API acceptance script, audit Compose, CR-1 future-change analysis, architecture mapping and current idempotency protocol. No runtime, schema or public-contract changes. Missing custody is explicitly outside mandatory internal-account scenarios; its absence is shown in the UI. Existing documentation and generated-contract checks passed. Actual teammate review remains a merge prerequisite.
