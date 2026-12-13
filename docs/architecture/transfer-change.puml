@@ -1,0 +1,23 @@
+@startuml
+title CR-1: current transfer and proposed note
+skinparam componentStyle rectangle
+component "React: Assets.submit\n+ useCommand" as ui
+component "API: JWT / Proxy\nPOST /api/transfer" as api
+component "Matching route\n/transfer/{user}" as match
+component "TradingService\nCommand -> Transfer -> Move" as core
+database "PostgreSQL\nWallets / Ledger / Journal / Receipts" as db
+component "GET /api/ledger\nowner-filtered history" as history
+database "Future: TransferNotes\nUserId + ReferenceId + Comment" as notes
+ui --> api : body + key
+api --> match : verified user + internal key
+match --> core
+core --> db : one transaction; replay receipt
+db --> history
+history --> ui
+core ..> notes : future: same transaction
+notes ..> history : future: owner-scoped join
+note bottom of core
+Future DTO comment must preserve
+fingerprint for old requests.
+end note
+@enduml

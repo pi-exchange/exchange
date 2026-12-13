@@ -1,5 +1,9 @@
 # Expanded platform implementation
 
+## Laboratory 5 — 2026-12-13
+
+Validated FR-1–FR-8 against the unchanged lab-4 runtime (4d7f8b6) on an isolated Compose stack using the public HTTP API; all eight groups passed. Edge 159.0.4402.55 additionally exercised registration, account views, transfer, limit order/cancel and Funding liquidity deposit/cancel. Added repeatable API acceptance script, audit Compose, CR-1 future-change analysis, architecture mapping and current idempotency protocol. No runtime, schema or public-contract changes. Missing custody is explicitly outside mandatory internal-account scenarios; its absence is shown in the UI. Existing documentation and generated-contract checks passed. Actual teammate review remains a merge prerequisite.
+
 ## Laboratory 4 transfer tests in pi-exchange — 2026-11-16
 
 Added three independent xUnit tests for `TradingService.Command` / `Transfer`: 25-USDT success with accounting and a receipt, 600-USDT rejection without persisted changes, and replay returning the same response without another debit. Each fixture provisions Funding=500 / Unified Trading=100 USDT and zero BTC/locked funds. The explicit TEST_DB connection must name exactly `pi_exchange_lab4_tests` before database reset. This exercises the real core and PostgreSQL; it does not exercise HTTP routing/authentication or claim HTTP status coverage. Runtime and schema code are unchanged.
